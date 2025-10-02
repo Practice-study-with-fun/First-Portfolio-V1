@@ -1,5 +1,7 @@
 "use client"
 
+import Image from "next/image"
+import logo from "@/app/logo.png"
 import * as React from "react"
 import Link from "next/link"
 import { CircleCheckIcon, CircleHelpIcon, CircleIcon } from "lucide-react"
@@ -66,11 +68,14 @@ export default function NavigationMenuDemo() {
                     className="from-muted/50 to-muted flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b p-6 no-underline outline-hidden select-none focus:shadow-md"
                     href="/"
                   >
+                    <Image
+                      src={logo}
+                      alt="Logo"/>
                     <div className="mt-4 mb-2 text-lg font-medium">
-                      shadcn/ui
+                      Bipul Roy
                     </div>
-                    <p className="text-muted-foreground text-sm leading-tight">
-                      Beautifully designed components built with Tailwind CSS.
+                    <p className="text-sm leading-tight text-muted-foreground">
+                      Welcome to my personal portfolio website!
                     </p>
                   </Link>
                 </NavigationMenuLink>
@@ -88,7 +93,7 @@ export default function NavigationMenuDemo() {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Category</NavigationMenuTrigger>
           <NavigationMenuContent>
             <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
               {components.map((component) => (
