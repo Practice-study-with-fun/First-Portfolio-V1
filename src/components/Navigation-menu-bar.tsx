@@ -1,11 +1,12 @@
 "use client"
 
 import Image from "next/image"
-import logo from "@/app/logo.png"
+import logo from "@/../public/logo.png"
 import * as React from "react"
 import Link from "next/link"
 import { CircleCheckIcon, CircleHelpIcon, CircleIcon } from "lucide-react"
-
+import { ModeToggle } from "./Dark-mode-btn"
+import { Button } from '@/components/ui/button'
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -55,8 +56,8 @@ const components: { title: string; href: string; description: string }[] = [
 ]
 
 export default function NavigationMenuDemo() {
-  return (
-    <NavigationMenu viewport={false}>
+  return (<div className="">
+    <NavigationMenu viewport={false}  >
       <NavigationMenuList>
         <NavigationMenuItem>
           <NavigationMenuTrigger>Home</NavigationMenuTrigger>
@@ -166,6 +167,11 @@ export default function NavigationMenuDemo() {
         </NavigationMenuItem>
         <NavigationMenuItem>
           <NavigationMenuTrigger>With Icon</NavigationMenuTrigger>
+
+          <Button className='rounded-lg max-md:hidden' asChild>
+          <Link href='#'>Login</Link>
+        </Button>
+          <ModeToggle />
           <NavigationMenuContent>
             <ul className="grid w-[200px] gap-4">
               <li>
@@ -193,6 +199,7 @@ export default function NavigationMenuDemo() {
         </NavigationMenuItem>
       </NavigationMenuList>
     </NavigationMenu>
+    </div>
   )
 }
 
