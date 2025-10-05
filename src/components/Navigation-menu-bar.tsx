@@ -5,7 +5,6 @@ import logo from "@/../public/logo.png"
 import * as React from "react"
 import Link from "next/link"
 import { CircleCheckIcon, CircleHelpIcon, CircleIcon, MenuIcon, XIcon } from "lucide-react"
-import { ModeToggle } from "./Dark-mode-btn"
 import { Button } from '@/components/ui/button'
 import {
   NavigationMenu,
@@ -229,7 +228,7 @@ export default function NavigationMenuDemo() {
         {/* Right side buttons */}
         <div className="flex items-center space-x-2">
           <Button className='rounded-lg max-md:hidden' variant="outline" asChild>
-            <Link href='#'>Login</Link>
+            <Link href='/auth/register'>Login</Link>
           </Button>
           {/* Mobile menu button */}
           <Button 

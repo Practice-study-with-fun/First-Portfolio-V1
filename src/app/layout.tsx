@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider"
 import Banners from '@/components/pagecomponets/Banners'
 import CursorDemo from '@/components/CursorEdit'
 import NavigationMenuDemo from '@/components/Navigation-menu-bar'
@@ -34,19 +33,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
           <CursorDemo />
           <Banners />
           <NavigationMenuDemo />
           {children}
           <PageFooter />
-
-        </ThemeProvider>
       </body>
     </html>
   );
