@@ -8,7 +8,6 @@ import { UpdateUserFCardButton } from "@/components/fcard-update";
 import { CardCVCUpdateButton } from "@/components/cardcvc-update";
 import { CardEXPUpdateButton } from "@/components/cardexp-update";
 import { ReturnButton } from "@/components/return-button";
-// import  {CardComponent}  from "@/components/card-component"
 import CardComponent from "@/components/card-component"
 
 export default async function UserDetailsPage() {
@@ -34,11 +33,9 @@ export default async function UserDetailsPage() {
 
   if (!user) {
     return (
-      <div className="px-8 py-16 container mx-auto max-w-screen-lg space-y-8">
+      <div className="p-6">
         <div className="space-y-4">
-          <ReturnButton href="/profile" label="Profile" />
-
-          <h1 className="text-3xl font-bold">User Details</h1>
+          <h1 className="text-3xl font-bold text-foreground">Cards</h1>
 
           <p className="p-2 rounded-md text-lg bg-red-600 text-white font-bold">
             USER NOT FOUND
@@ -49,15 +46,13 @@ export default async function UserDetailsPage() {
   }
 
   return (
-    <main>
-        < CardComponent cardnum={user.fcard || 'N/A'}  cardcvc={user.cardcvc || 'N/A'} cardexp={user.cardexp || 'N/A'} user={user.name || 'N/A'}/>
-
-    </main>
+    <div className="p-6">
+      <CardComponent 
+        cardnum={user.fcard || 'N/A'}  
+        cardcvc={user.cardcvc || 'N/A'} 
+        cardexp={user.cardexp || 'N/A'} 
+        user={user.name || 'N/A'}
+      />
+    </div>
   );
 }
-
-// {user.fcard || 'N/A'}
-
-// {user.cardcvc || 'N/A'}
-
-// {user.cardexp || 'N/A'}
