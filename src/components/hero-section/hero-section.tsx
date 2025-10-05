@@ -58,19 +58,9 @@ const HeroSection = () => {
         </p>
 
         <Button size='lg' asChild className='bg-indigo-400 text-gray-900 hover:bg-indigo-300'>
-          <a href='#'>Try It Now</a>
+          <a href='/pricing'>Get Started</a>
         </Button>
       </div>
-
-      {/* Image */}
-      {/* <Image
-        src={showcaseimage}
-        height={200}
-        width={400}
-        priority
-        alt='Dishes'
-        className='min-h-67 w-full object-cover'
-      /> */}
       <CarouselDemo />
 
     </section>
