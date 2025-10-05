@@ -12,12 +12,12 @@ type StatItem = {
 
 const AboutUs = ({ stats }: { stats: StatItem }) => {
   return (
-    <section className='bg-muted py-8 sm:py-16 lg:py-24'>
+    <section className='bg-custom-dark py-8 sm:py-16 lg:py-24'>
       <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
         {/* Header */}
         <div className='mb-12 space-y-4 text-center md:mb-16 lg:mb-24'>
-          <h2 className='text-2xl font-semibold tracking-tight md:text-3xl lg:text-4xl'>About Us</h2>
-          <p className='text-muted-foreground text-xl'>
+          <h2 className='text-2xl font-semibold tracking-tight text-custom-white md:text-3xl lg:text-4xl'>About Us</h2>
+          <p className='text-custom-white text-xl'>
             Our achievement story stands as a powerful testament to teamwork and perseverance. United, we have faced
             challenges, celebrated victories, and woven a narrative of growth and success.
           </p>
@@ -45,14 +45,14 @@ const AboutUs = ({ stats }: { stats: StatItem }) => {
           </div>
 
           {/* Stats card overlapping the video section */}
-          <div className='bg-background grid gap-10 rounded-md border p-8 sm:max-lg:grid-cols-2 lg:absolute lg:-bottom-25 lg:left-1/2 lg:w-3/4 lg:-translate-x-1/2 lg:grid-cols-4 lg:px-10 xl:w-max'>
+          <div className='bg-gray-800 grid gap-10 rounded-md border border-gray-700 p-8 sm:max-lg:grid-cols-2 lg:absolute lg:-bottom-25 lg:left-1/2 lg:w-3/4 lg:-translate-x-1/2 lg:grid-cols-4 lg:px-10 xl:w-max'>
             {stats.map((stat, index) => (
               <div key={index} className='flex flex-col items-center justify-center gap-2.5 text-center'>
-                <div className='flex size-7 items-center justify-center [&>svg]:size-7'>
+                <div className='flex size-7 items-center justify-center text-indigo-400 [&>svg]:size-7'>
                   <stat.icon />
                 </div>
-                <span className='text-2xl font-semibold'>{stat.value}</span>
-                <p className='text-muted-foreground text-lg'>{stat.description}</p>
+                <span className='text-2xl font-semibold text-custom-white'>{stat.value}</span>
+                <p className='text-custom-white text-lg'>{stat.description}</p>
               </div>
             ))}
           </div>

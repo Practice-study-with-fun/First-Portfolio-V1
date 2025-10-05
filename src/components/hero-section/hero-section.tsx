@@ -6,15 +6,15 @@ import {CarouselDemo} from '@/components/slidbar'
 
 const HeroSection = () => {
   return (
-    <section className='flex min-h-[calc(100dvh-4rem)] flex-1 flex-col justify-between gap-12 overflow-x-hidden pt-8 sm:gap-16 sm:pt-16 lg:gap-24 lg:pt-24'>
+    <section className='flex min-h-[calc(100dvh-4rem)] flex-1 flex-col justify-between gap-12 overflow-x-hidden pt-8 sm:gap-16 sm:pt-16 lg:gap-24 lg:pt-24 bg-custom-dark'>
       {/* Hero Content */}
       <div className='mx-auto flex max-w-7xl flex-col items-center gap-8 px-4 text-center sm:px-6 lg:px-8'>
-        <div className='bg-muted flex items-center gap-2.5 rounded-full border px-3 py-2'>
-          <Badge className='rounded-full'>AI-Powered</Badge>
-          <span className='text-muted-foreground'>Solution for client-facing businesses</span>
+        <div className='bg-gray-800 flex items-center gap-2.5 rounded-full border border-gray-700 px-3 py-2'>
+          <Badge className='rounded-full bg-indigo-400 text-gray-900'>AI-Powered</Badge>
+          <span className='text-custom-white'>Solution for client-facing businesses</span>
         </div>
 
-        <h1 className='text-3xl leading-[1.29167] font-bold text-balance sm:text-4xl lg:text-5xl'>
+        <h1 className='text-3xl leading-[1.29167] font-bold text-balance text-custom-white sm:text-4xl lg:text-5xl'>
           Empowering Businesses with Modern,
           <br />
           <span className='relative'>
@@ -51,13 +51,13 @@ const HeroSection = () => {
           Web Applications
         </h1>
 
-        <p className='text-muted-foreground'>
+        <p className='text-custom-white'>
           Design. Develop. Deploy. Your Digital Vision, Realized.
           <br />
           Where Creativity Meets Code – Full Stack Web Development
         </p>
 
-        <Button size='lg' asChild>
+        <Button size='lg' asChild className='bg-indigo-400 text-gray-900 hover:bg-indigo-300'>
           <a href='#'>Try It Now</a>
         </Button>
       </div>

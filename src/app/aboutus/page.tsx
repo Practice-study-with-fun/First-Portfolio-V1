@@ -26,7 +26,11 @@ const stats = [
 ]
 
 const AboutUsPage = () => {
-  return <AboutUs stats={stats} />
+  return (
+    <div className="bg-custom-dark min-h-screen">
+      <AboutUs stats={stats} />
+    </div>
+  )
 }
 
 export default AboutUsPage

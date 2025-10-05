@@ -178,12 +178,12 @@ export default function NavigationMenuDemo() {
                 </NavigationMenuContent>
               </NavigationMenuItem>
               <NavigationMenuItem>
-                <NavigationMenuTrigger className="px-3 py-2 rounded-md hover:bg-muted transition-colors">Simple</NavigationMenuTrigger>
+                <NavigationMenuTrigger className="px-3 py-2 rounded-md hover:bg-muted transition-colors">About Me</NavigationMenuTrigger>
                 <NavigationMenuContent>
                   <ul className="grid w-[200px] gap-2 p-4">
                     <li className="space-y-2">
                       <NavigationMenuLink asChild>
-                        <Link href="#" className="block p-2 rounded-md hover:bg-muted transition-colors">Components</Link>
+                        <Link href="/contactus" className="block p-2 rounded-md hover:bg-muted transition-colors">Contact Me</Link>
                       </NavigationMenuLink>
                       <NavigationMenuLink asChild>
                         <Link href="#" className="block p-2 rounded-md hover:bg-muted transition-colors">Documentation</Link>
@@ -231,8 +231,6 @@ export default function NavigationMenuDemo() {
           <Button className='rounded-lg max-md:hidden' variant="outline" asChild>
             <Link href='#'>Login</Link>
           </Button>
-          <ModeToggle />
-          
           {/* Mobile menu button */}
           <Button 
             variant="outline" 
