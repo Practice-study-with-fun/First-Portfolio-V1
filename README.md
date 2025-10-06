@@ -9,8 +9,8 @@ Welcome to my professional portfolio website! This project showcases my skills, 
 - Protected routes for personalized experiences
 
 ### 💰 Payment Integration
-- **bKash** payment method integration
-- **Nagad** payment method integration
+- **crypto currency** payment method integration(wallet like metamask ,phantom , rubby etc)
+
 
 ### 📁 Project Management
 - Users can submit projects for development with detailed information:

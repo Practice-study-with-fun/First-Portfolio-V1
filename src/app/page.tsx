@@ -16,6 +16,10 @@ const navigationData: NavigationSection[] = [
     href: '/products'
   },
   {
+    title: 'Projects',
+    href: '/projects'
+  },
+  {
     title: 'About Us',
     href: '/aboutus'
   },
