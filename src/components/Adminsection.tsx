@@ -31,6 +31,8 @@ import { UpdateUserFCardButton } from "@/components/fcard-update"
 import { CardCVCUpdateButton } from "@/components/cardcvc-update"
 import { ReturnButton } from "@/components/return-button"
 
+type UserRole = "USER" | "ADMIN" | "FIRSTC" | "SECONDC" | "THIRDC"
+
 interface User {
   id: string;
   name: string | null;
@@ -174,7 +176,7 @@ export function AdminSection({ users }: AdminSectionProps) {
                       <td className="px-4 py-3 text-foreground">{user.createdAt.toLocaleString()}</td>
                       <td className="px-4 py-3 text-foreground">{user.updatedAt.toLocaleString()}</td>
                       <td className="px-5 py-3 text-center">
-                        <UpdateUserRoleButton userId={user.id} currentRole={user.role as any} />
+                        <UpdateUserRoleButton userId={user.id} currentRole={user.role as UserRole} />
                       </td>
                       <td className="px-4 py-3 text-center"><DeleteUserButton userId={user.id} /></td>
                       <td className="px-4 py-3"><UpdateUserFCardButton userId={user.id} currentFCard={user.fcard || ''} /></td>

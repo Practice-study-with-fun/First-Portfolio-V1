@@ -20,7 +20,7 @@ export const SignInOauthButton = ({
 
     await signIn.social({
       provider,
-      callbackURL: "/payments",
+      callbackURL: "/profile/user-details/orders",
       errorCallbackURL: "/auth/login/error",
     });
 

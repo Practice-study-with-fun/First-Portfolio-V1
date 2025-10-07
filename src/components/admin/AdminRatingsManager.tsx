@@ -496,7 +496,7 @@ export function AdminRatingsManager() {
                 {rating.review && (
                   <div className="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
                     <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                      "{rating.review}"
+                      &quot;{rating.review}&quot;
                     </p>
                   </div>
                 )}
@@ -622,7 +622,7 @@ export function AdminRatingsManager() {
                         <DialogHeader>
                           <DialogTitle>Respond to Review</DialogTitle>
                           <DialogDescription>
-                            Add an admin response to {rating.userName}'s review
+                            Add an admin response to {rating.userName}&apos;s review
                           </DialogDescription>
                         </DialogHeader>
                         
@@ -633,7 +633,7 @@ export function AdminRatingsManager() {
                               <span className="font-medium">{rating.userName}</span>
                             </div>
                             <p className="text-sm text-gray-600 dark:text-gray-400">
-                              "{rating.review}"
+                              &quot;{rating.review}&quot;
                             </p>
                           </div>
                           <div>

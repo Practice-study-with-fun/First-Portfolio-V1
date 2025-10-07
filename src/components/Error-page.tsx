@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/button'
+import Link from 'next/link'
 
 const Error = () => {
   return (
@@ -10,7 +11,7 @@ const Error = () => {
           The page you&apos;re looking for isn&apos;t found, we suggest you back to home.
         </p>
         <Button asChild size='lg' className='rounded-lg text-base shadow-sm'>
-          <a href='/'>Back to home page</a>
+          <Link href='/'>Back to home page</Link>
         </Button>
       </div>
 

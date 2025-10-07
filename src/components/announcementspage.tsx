@@ -41,8 +41,9 @@ const AnnouncementsPage: React.FC = () => {
       const data = await response.json();
       setAnnouncements(data);
       console.log('Fetch response:', response);
-    } catch (err: any) {
-      setError(err.message || 'Unknown error');
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : 'Unknown error';
+      setError(errorMessage);
       console.error('Error fetching announcements:', err);
     } finally {
       setLoading(false);

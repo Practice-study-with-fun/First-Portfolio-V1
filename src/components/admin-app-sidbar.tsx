@@ -1,4 +1,4 @@
-import { Calendar, CreditCard,  Inbox, InfoIcon, Newspaper, Search, Settings, Users2Icon } from "lucide-react"
+import { CreditCard, InfoIcon, Newspaper, Settings, Users2Icon } from "lucide-react"
 
 import {
   Sidebar,
@@ -10,11 +10,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import Cards from "@/app/cards/page"
-import { profile } from "node:console"
-import { Profiler } from "react"
 import Link from 'next/link';
-import { UserInformation } from "./userinformation"
 const items = [
   {
     title: "Cards",

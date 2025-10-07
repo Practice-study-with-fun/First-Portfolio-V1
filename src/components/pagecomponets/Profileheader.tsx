@@ -1,6 +1,7 @@
 "use client"
 import * as React from "react"
 import Link from "next/link"
+import { SignOutButton } from "@/components/sign-out-button"
 
 interface ProfileHeaderClientProps {
   userName: string;
@@ -114,6 +115,11 @@ export function ProfileHeaderClient({
           <div className="text-base sm:text-lg font-bold text-yellow-400">4.9</div>
           <div className="text-xs text-gray-400">Rating</div>
         </div>
+      </div>
+
+      {/* Logout Button */}
+      <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-gray-700">
+        <SignOutButton />
       </div>
     </div>
   );

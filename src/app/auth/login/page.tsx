@@ -1,9 +1,7 @@
 import { LoginForm } from "@/components/login-form";
 import { MagicLinkLoginForm } from "@/components/magic-link-login-form";
-import { RegisterForm } from "@/components/register-form";
 import { ReturnButton } from "@/components/return-button";
-import { SignInOauthButton } from "@/components/sign-in-oauth-button";
-import Link from "next/link";
+
 
 export default function Page() {
   return (
@@ -17,11 +15,6 @@ export default function Page() {
         <LoginForm />
       
     </div>
-        
-      
 
-      
-      
-       
   );
 }

@@ -2,13 +2,6 @@
 
 import transporter from "@/lib/nodemailer";
 
-const styles = {
-  container:
-    "max-width:500px;margin:20px auto;padding:20px;border:1px solid #ddd;border-radius:6px;",
-  heading: "font-size:20px;color:#333;",
-  paragraph: "font-size:16px;",
-  link: "display:inline-block;margin-top:15px;padding:10px 15px;background:#007bff;color:#fff;text-decoration:none;border-radius:4px;",
-};
 
 export async function sendEmailAction({
   to,
@@ -109,7 +102,7 @@ export async function sendEmailAction({
                           <td>
                             <p
                               style="color:rgb(29,78,216);font-size:16px;font-weight:500;margin:0px;line-height:24px;margin-top:0px;margin-bottom:0px;margin-left:0px;margin-right:0px">
-                              surjosharma8888@gmail.com
+                              ${to}
                             </p>
                           </td>
                         </tr>
@@ -127,7 +120,7 @@ export async function sendEmailAction({
                         <tr>
                           <td>
                             <a
-                               href="${meta.link}" style="${styles.link}"
+                               href="${meta.link}"
                               style="background-color:rgb(37,99,235);color:rgb(255,255,255);font-weight:600;font-size:16px;padding-left:40px;padding-right:40px;padding-top:16px;padding-bottom:16px;border-radius:12px;text-decoration-line:none;box-sizing:border-box;line-height:100%;text-decoration:none;display:inline-block;max-width:100%;mso-padding-alt:0px"
                               target="_blank"
                               ><span

@@ -142,7 +142,7 @@ export default function ProjectsPage() {
                   <CardContent className="text-center py-8">
                     <CreditCard className="h-12 w-12 text-gray-400 mx-auto mb-4" />
                     <p className="text-gray-600 dark:text-gray-400">
-                      Once you submit a project, you'll be able to make payment here.
+                      Once you submit a project, you&apos;ll be able to make payment here.
                     </p>
                     <Button 
                       onClick={() => setActiveTab('submit')}

@@ -146,7 +146,7 @@ export default function ProjectSubmissionForm({ onSubmit, onPaymentRequired }: P
       <CardHeader>
         <CardTitle className="text-2xl">Submit Your Project</CardTitle>
         <CardDescription>
-          Tell us about your project and we'll get back to you with a detailed proposal.
+          Tell us about your project and we&apos;ll get back to you with a detailed proposal.
         </CardDescription>
         
         {/* Progress Indicator */}
@@ -442,9 +442,9 @@ export default function ProjectSubmissionForm({ onSubmit, onPaymentRequired }: P
               <h4 className="font-medium text-indigo-900 dark:text-indigo-100">What happens next?</h4>
               <ol className="mt-2 text-sm text-indigo-800 dark:text-indigo-200 space-y-1">
                 <li>1. Your project will be reviewed by our team</li>
-                <li>2. You'll receive a detailed proposal within 24 hours</li>
-                <li>3. Once approved, you'll make the payment</li>
-                <li>4. We'll start working on your project immediately</li>
+                <li>2. You&apos;ll receive a detailed proposal within 24 hours</li>
+                <li>3. Once approved, you&apos;ll make the payment</li>
+                <li>4. We&apos;ll start working on your project immediately</li>
               </ol>
             </div>
           </div>

@@ -158,7 +158,7 @@ export default function MessageCenter({ userEmail, userName }: MessageCenterProp
             Send New Message
           </CardTitle>
           <CardDescription>
-            Send a message to the admin team. We'll get back to you as soon as possible.
+            Send a message to the admin team. We&apos;ll get back to you as soon as possible.
           </CardDescription>
         </CardHeader>
 

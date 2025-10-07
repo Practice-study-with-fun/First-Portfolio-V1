@@ -52,40 +52,65 @@ const options = {
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path === "/sign-up/email") {
-        const email = String(ctx.body.email);
-        const domain = email.split("@")[1].toLowerCase();
+        // Type-safe handling of ctx.body
+        const body = ctx.body as Record<string, unknown> | undefined;
+        const email = String(body?.email || "");
+        const domain = email.split("@")[1]?.toLowerCase();
 
         if (
           process.env.NODE_ENV !== "development" &&
-          !VALID_DOMAINS().includes(domain)
+          domain && !VALID_DOMAINS().includes(domain)
         ) {
           throw new APIError("BAD_REQUEST", {
             message: "Invalid domain. Please use a valid email.",
           });
         }
 
-        const name = normalizeName(ctx.body.name);
+        const name = normalizeName(String(body?.name || ""));
 
         return {
-          context: { ...ctx, body: { ...ctx.body, name } },
+          context: { 
+            ...ctx, 
+            body: { 
+              ...(body || {}), 
+              name 
+            } 
+          },
         };
       }
 
       if (ctx.path === "/sign-in/magic-link") {
-        const name = normalizeName(ctx.body.name);
+        const body = ctx.body as Record<string, unknown> | undefined;
+        const name = normalizeName(String(body?.name || ""));
 
         return {
-          context: { ...ctx, body: { ...ctx.body, name } },
+          context: { 
+            ...ctx, 
+            body: { 
+              ...(body || {}), 
+              name 
+            } 
+          },
         };
       }
 
       if (ctx.path === "/update-user") {
-        const name = normalizeName(ctx.body.name);
+        const body = ctx.body as Record<string, unknown> | undefined;
+        const name = normalizeName(String(body?.name || ""));
 
         return {
-          context: { ...ctx, body: { ...ctx.body, name } },
+          context: { 
+            ...ctx, 
+            body: { 
+              ...(body || {}), 
+              name 
+            } 
+          },
         };
       }
+
+      // Return the context unchanged if no specific path matches
+      return { context: ctx };
     }),
   },
   databaseHooks: {
@@ -106,8 +131,9 @@ const options = {
   user: {
     additionalFields: {
       role: {
-        type: ["USER", "ADMIN"],
+        type: ["USER", "ADMIN", "FIRSTC", "SECONDC", "THIRDC"] as const,
         input: false,
+        defaultValue: "USER",
       },
     },
   },
@@ -130,19 +156,19 @@ const options = {
   },
   socialProviders: {
     google: {
-      clientId: String(process.env.GOOGLE_CLIENT_ID),
-      clientSecret: String(process.env.GOOGLE_CLIENT_SECRET),
+      clientId: process.env.GOOGLE_CLIENT_ID || "",
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
     },
     github: {
-      clientId: String(process.env.GITHUB_CLIENT_ID),
-      clientSecret: String(process.env.GITHUB_CLIENT_SECRET),
+      clientId: process.env.GITHUB_CLIENT_ID || "",
+      clientSecret: process.env.GITHUB_CLIENT_SECRET || "",
     },
   },
   plugins: [
     nextCookies(),
     admin({
       defaultRole: "USER",
-      adminRoles: ["ADMIN"],
+      adminRoles: ["ADMIN", "FIRSTC", "SECONDC", "THIRDC"],
       ac,
       roles,
     }),
@@ -178,7 +204,7 @@ export const auth = betterAuth({
           email: user.email,
           image: user.image,
           createdAt: user.createdAt,
-          role: user.role,
+          role: user.role as string,
           giraffeFact: "giraffes can sometimes nap with one eye open",
         },
       };

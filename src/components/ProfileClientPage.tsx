@@ -21,7 +21,14 @@ import { UpdateUserForm } from "@/components/update-user-form";
 import Link from "next/link";
 
 interface ProfileClientPageProps {
-  session: any;
+  session: {
+    user: {
+      name?: string | null;
+      email?: string;
+      image?: string | null;
+      role?: string;
+    };
+  };
 }
 
 export default function ProfileClientPage({ session }: ProfileClientPageProps) {

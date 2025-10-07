@@ -10,7 +10,11 @@ import { RubyIcon }  from '@/components/svg/crypto-icons'
 
 declare global {
   interface Window {
-    ethereum?: any;
+    ethereum?: {
+      request: (args: { method: string; params?: unknown[] }) => Promise<unknown>;
+      on?: (eventName: string, handler: (...args: unknown[]) => void) => void;
+      removeAllListeners?: (eventName?: string) => void;
+    };
   }
 }
 
@@ -82,8 +86,8 @@ export default function CryptoPayment({
       
       setIsConnected(true)
       setWalletAddress(accounts[0])
-    } catch (error: any) {
-      onPaymentError?.('Failed to connect wallet: ' + error.message)
+    } catch (error) {
+      onPaymentError?.('Failed to connect wallet: ' + (error instanceof Error ? error.message : String(error)))
     } finally {
       setIsConnecting(false)
     }
@@ -148,9 +152,9 @@ export default function CryptoPayment({
       setTransactionStatus('success')
       onPaymentSuccess?.(txHash)
       
-    } catch (error: any) {
+    } catch (error) {
       setTransactionStatus('error')
-      onPaymentError?.('Payment failed: ' + error.message)
+      onPaymentError?.('Payment failed: ' + (error instanceof Error ? error.message : String(error)))
     }
   }
 

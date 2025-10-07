@@ -23,8 +23,8 @@ export const SignOutButton = () => {
           toast.error(ctx.error.message);
         },
         onSuccess: () => {
-          toast.success("You’ve logged out. See you soon!");
-          router.push("/auth/login");
+          toast.success("You've logged out. See you soon!");
+          router.push("/");
         },
       },
     });
